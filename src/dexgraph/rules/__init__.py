@@ -1,0 +1,1 @@
+"""SIGMA rule generation and MITRE ATT&CK mapping."""

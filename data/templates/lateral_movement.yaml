@@ -1,0 +1,36 @@
+title: Lateral Movement Detection
+id: lateral-movement-001
+status: experimental
+description: Detects potential lateral movement activities including credential dumping and network reconnaissance
+author: DexGraph
+date: 2025/08/19
+tags:
+    - attack.lateral_movement
+    - attack.t1021    # Remote Services
+    - attack.t1135    # Network Share Discovery
+    - attack.t1003    # OS Credential Dumping
+logsource:
+    category: security
+    product: windows
+detection:
+    selection_lsass:
+        EventID: 4656
+        ObjectName|contains: 'lsass.exe'
+        AccessMask: '0x1410'
+    selection_shares:
+        EventID: 4648
+        TargetServerName|contains: 
+            - '\\*'
+            - 'C$'
+            - 'ADMIN$'
+    selection_rdp:
+        EventID: 4624
+        LogonType: 10
+        AuthenticationPackageName: 'Negotiate'
+    timeframe: 5m
+    condition: selection_lsass or selection_shares or selection_rdp
+falsepositives:
+    - Legitimate administrative activities
+    - Backup software
+    - System maintenance
+level: high

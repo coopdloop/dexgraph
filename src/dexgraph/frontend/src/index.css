@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-900 text-white;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-medium py-2 px-4 rounded-lg transition-all shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-600 hover:bg-gray-500 text-white font-medium py-2 px-4 rounded-lg transition-colors;
+  }
+  
+  .card {
+    @apply bg-dex-gray rounded-lg p-6 shadow-lg;
+  }
+  
+  .table {
+    @apply w-full text-left;
+  }
+  
+  .table th {
+    @apply px-4 py-2 bg-gray-800 text-gray-300 font-medium;
+  }
+  
+  .table td {
+    @apply px-4 py-2 border-t border-gray-700;
+  }
+  
+  .badge {
+    @apply inline-block px-2 py-1 text-xs font-medium rounded;
+  }
+  
+  .badge-success {
+    @apply bg-green-600 text-green-100;
+  }
+  
+  .badge-warning {
+    @apply bg-yellow-600 text-yellow-100;
+  }
+  
+  .badge-error {
+    @apply bg-red-600 text-red-100;
+  }
+  
+  .badge-info {
+    @apply bg-blue-600 text-blue-100;
+  }
+  
+  .xdr-gradient {
+    @apply bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500;
+  }
+  
+  .security-accent {
+    @apply text-orange-400;
+  }
+  
+  .threat-indicator {
+    @apply bg-red-900 border-red-600 text-red-300;
+  }
+  
+  .ai-accent {
+    @apply bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent;
+  }
+}

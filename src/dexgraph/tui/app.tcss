@@ -1,0 +1,80 @@
+/* DexGraph TUI Styles */
+
+Screen {
+    background: $background;
+}
+
+#main-container {
+    dock: fill;
+    margin: 1;
+}
+
+.tab-content {
+    padding: 1;
+    height: 100%;
+}
+
+.tab-title {
+    text-style: bold;
+    color: $accent;
+    margin-bottom: 1;
+}
+
+.section-title {
+    text-style: bold;
+    color: $primary;
+    margin: 1 0;
+}
+
+.button-row {
+    dock: bottom;
+    height: 3;
+    align: center middle;
+}
+
+.control-row {
+    dock: top;
+    height: 3;
+    align: left middle;
+    margin-bottom: 1;
+}
+
+.setting-row {
+    height: 3;
+    align: left middle;
+    margin-bottom: 1;
+}
+
+.config-form {
+    width: 80%;
+    margin: 0 2;
+}
+
+.label {
+    width: 15;
+    text-align: right;
+    margin-right: 2;
+}
+
+Button {
+    margin: 0 1;
+}
+
+DataTable {
+    height: 1fr;
+    margin-bottom: 1;
+}
+
+TextLog {
+    height: 1fr;
+    border: solid $primary;
+    margin-bottom: 1;
+}
+
+Select {
+    width: 30;
+}
+
+Input {
+    width: 40;
+}

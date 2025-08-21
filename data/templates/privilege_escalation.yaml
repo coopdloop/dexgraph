@@ -1,0 +1,44 @@
+title: Privilege Escalation Detection
+id: privilege-escalation-001
+status: experimental
+description: Detects potential privilege escalation attempts and UAC bypasses
+author: DexGraph
+date: 2025/08/19
+tags:
+    - attack.privilege_escalation
+    - attack.t1548.002    # Bypass User Account Control
+    - attack.t1055        # Process Injection
+logsource:
+    category: security
+    product: windows
+detection:
+    selection_uac_bypass:
+        EventID: 4688
+        NewProcessName|contains:
+            - '\fodhelper.exe'
+            - '\computerdefaults.exe'
+            - '\sdclt.exe'
+        IntegrityLevel: 'High'
+    selection_token_manipulation:
+        EventID: 4624
+        LogonType: 9
+        TokenElevationType: 2
+    selection_process_injection:
+        EventID: 4688
+        NewProcessName|endswith:
+            - '\rundll32.exe'
+            - '\regsvr32.exe'
+        CommandLine|contains:
+            - 'javascript:'
+            - 'scrobj.dll'
+    selection_scheduled_task:
+        EventID: 4698
+        TaskName|contains:
+            - '\Microsoft\Windows\UpdateOrchestrator\'
+            - '\Microsoft\Windows\WaaSMedic\'
+    condition: selection_uac_bypass or selection_token_manipulation or selection_process_injection or selection_scheduled_task
+falsepositives:
+    - Legitimate administrative software
+    - Windows updates
+    - Antivirus software
+level: high

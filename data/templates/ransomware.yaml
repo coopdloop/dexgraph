@@ -1,0 +1,46 @@
+title: Ransomware Activity Detection
+id: ransomware-001
+status: experimental
+description: Detects potential ransomware activities including file encryption and volume shadow copy deletion
+author: DexGraph
+date: 2025/08/19
+tags:
+    - attack.impact
+    - attack.t1486    # Data Encrypted for Impact
+    - attack.t1490    # Inhibit System Recovery
+logsource:
+    category: security
+    product: windows
+detection:
+    selection_vssadmin:
+        EventID: 4688
+        NewProcessName|endswith: '\vssadmin.exe'
+        CommandLine|contains:
+            - 'delete shadows'
+            - 'resize shadowstorage'
+    selection_bcdedit:
+        EventID: 4688
+        NewProcessName|endswith: '\bcdedit.exe'
+        CommandLine|contains:
+            - 'bootstatuspolicy ignoreallfailures'
+            - 'recoveryenabled no'
+    selection_cipher:
+        EventID: 4688
+        NewProcessName|endswith: '\cipher.exe'
+        CommandLine|contains: '/w:'
+    selection_del:
+        EventID: 4688
+        CommandLine|contains:
+            - 'del /f /s /q'
+            - 'rmdir /s /q'
+    selection_wmic:
+        EventID: 4688
+        NewProcessName|endswith: '\wmic.exe'
+        CommandLine|contains: 'shadowcopy delete'
+    timeframe: 10m
+    condition: 2 of selection_*
+falsepositives:
+    - System maintenance
+    - Legitimate backup operations
+    - Software updates
+level: critical

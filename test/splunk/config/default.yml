@@ -1,0 +1,11 @@
+splunk:
+  conf:
+    - key: server
+      value:
+        directory: /opt/splunk/etc/system/local
+        content:
+          general:
+            allowRemoteLogin: always
+            sessionTimeout: 1h
+          sslConfig:
+            requireClientCert: false

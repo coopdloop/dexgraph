@@ -1,0 +1,67 @@
+services:
+  splunk:
+    image: splunk/splunk:latest
+    platform: linux/amd64
+    container_name: dexgraph-splunk-test
+    hostname: splunk-test
+    environment:
+      - SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_PASSWORD=splunksplunk
+      - SPLUNK_HEC_TOKEN=12345678-1234-1234-1234-123456789012
+      # - SPLUNK_APPS_URL=local
+      - SPLUNK_LICENSE_URI=Free
+      - DEBUG=true
+    ports:
+      - "8000:8000"   # Splunk Web UI
+      - "8088:8088"   # HTTP Event Collector
+      - "8089:8089"   # Splunk Management Port
+      - "9997:9997"   # Splunk2Splunk
+    volumes:
+      - splunk-data:/opt/splunk/var
+      - ./splunk/config:/tmp/splunk-config
+      - ./splunk/data:/tmp/test-data
+      - ./splunk/apps:/opt/splunk/etc/apps/custom_configs
+      - ./splunk/config/default.yml:/tmp/defaults/default.yml
+    networks:
+      - splunk-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/en-US/account/login"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+
+  data-generator:
+    image: python:3.11-slim
+    platform: linux/amd64
+    container_name: dexgraph-data-generator
+    depends_on:
+      splunk:
+        condition: service_healthy
+    volumes:
+      - ./splunk/scripts:/scripts
+      - ./splunk/data:/data
+    working_dir: /scripts
+    environment:
+      - SPLUNK_HOST=splunk
+      - SPLUNK_PORT=8089
+      - SPLUNK_USERNAME=admin
+      - SPLUNK_PASSWORD=splunksplunk
+      - HEC_TOKEN=12345678-1234-1234-1234-123456789012
+    command: >
+      bash -c "
+        pip install requests splunk-sdk faker &&
+        python generate_test_data.py &&
+        python setup_splunk_config.py
+      "
+    networks:
+      - splunk-net
+
+volumes:
+  splunk-data:
+    driver: local
+
+networks:
+  splunk-net:
+    driver: bridge

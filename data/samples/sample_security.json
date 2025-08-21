@@ -1,0 +1,60 @@
+[
+  {
+    "timestamp": "2025-08-19T14:30:15.123Z",
+    "level": "warning",
+    "source": "windows-security",
+    "event_id": 4625,
+    "message": "An account failed to log on",
+    "user": "admin",
+    "host": "WIN-SERVER01",
+    "logon_type": 3,
+    "failure_reason": "Unknown user name or bad password",
+    "source_ip": "192.168.1.100"
+  },
+  {
+    "timestamp": "2025-08-19T14:30:16.456Z",
+    "level": "info",
+    "source": "windows-security", 
+    "event_id": 4624,
+    "message": "An account was successfully logged on",
+    "user": "john.doe",
+    "host": "WIN-WORKSTATION03",
+    "logon_type": 2,
+    "source_ip": "192.168.1.45"
+  },
+  {
+    "timestamp": "2025-08-19T14:30:17.789Z",
+    "level": "critical",
+    "source": "windows-security",
+    "event_id": 4688,
+    "message": "A new process has been created",
+    "user": "SYSTEM",
+    "host": "WIN-SERVER01",
+    "process": "C:\\Windows\\System32\\vssadmin.exe",
+    "command_line": "vssadmin delete shadows /all /quiet",
+    "parent_process": "C:\\Windows\\System32\\cmd.exe"
+  },
+  {
+    "timestamp": "2025-08-19T14:30:18.012Z",
+    "level": "warning",
+    "source": "windows-security",
+    "event_id": 4656,
+    "message": "A handle to an object was requested",
+    "user": "admin",
+    "host": "WIN-SERVER02",
+    "object_name": "\\Device\\HarddiskVolumeShadowCopy1",
+    "access_mask": "0x120089"
+  },
+  {
+    "timestamp": "2025-08-19T14:30:19.345Z",
+    "level": "error",
+    "source": "windows-security",
+    "event_id": 4625,
+    "message": "An account failed to log on",
+    "user": "administrator",
+    "host": "WIN-DC01",
+    "logon_type": 3,
+    "failure_reason": "Account locked out",
+    "source_ip": "10.0.0.15"
+  }
+]
